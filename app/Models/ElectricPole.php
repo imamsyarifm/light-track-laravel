@@ -26,6 +26,8 @@ class ElectricPole extends Model
         'alamat',
         'koordinat',
         'foto_urls',
+        'kelompok_id',
+        'keterangan',
     ];
     
     /**
@@ -61,5 +63,10 @@ class ElectricPole extends Model
         return array_map(function ($path) {
             return filter_var($path, FILTER_VALIDATE_URL) ? $path : asset('storage/' . $path);
         }, $paths);
+    }
+    
+    public function kelompok()
+    {
+        return $this->belongsTo(Kelompok::class, 'kelompok_id');
     }
 }
