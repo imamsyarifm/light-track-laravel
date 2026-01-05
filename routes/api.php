@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\ElectricPoleController;
 use App\Http\Controllers\Api\LampuController;
 use App\Http\Controllers\Api\IotController;
 use App\Http\Controllers\Api\CctvController;
+use App\Http\Controllers\Api\KelompokController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -33,4 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // CCTV
     Route::resource('cctvs', CctvController::class)->except(['create', 'edit']);
+
+    // Kelompok
+    Route::get('/kelompok', [KelompokController::class, 'index']);
 });

@@ -34,6 +34,8 @@ class ElectricPoleController extends Controller
             'koordinat'      => ['nullable', 'string', 'max:255'],
             'foto'           => ['nullable', 'array', 'max:4'],
             'foto.*'         => ['nullable'],
+            'kelompok_id'    => ['nullable', 'exists:kelompoks,id'],
+            'keterangan'     => ['nullable', 'string'],
         ];
 
         $uniqueRule = Rule::unique('electric_poles')->where(function ($query) use ($request) {
@@ -156,7 +158,7 @@ class ElectricPoleController extends Controller
      */
     public function show(string $id)
     {
-        $pole = ElectricPole::find($id);
+        $pole = ElectricPole::with(['lampus', 'iots', 'cctvs', 'kelompok'])->findOrFail($id);
 
         if (!$pole) {
             return response()->json([

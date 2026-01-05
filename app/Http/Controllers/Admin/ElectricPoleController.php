@@ -33,6 +33,8 @@ class ElectricPoleController extends Controller
             'koordinat'      => ['nullable', 'string', 'max:255'],
             'foto'           => ['nullable', 'array', 'max:4'],
             'foto.*'         => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+            'kelompok_id'    => ['nullable', 'exists:kelompoks,id'],
+            'keterangan'     => ['nullable', 'string'],
         ];
 
         // Notes: temporary not using unique rules
@@ -106,7 +108,7 @@ class ElectricPoleController extends Controller
 
     public function show($id)
     {
-        $pole = ElectricPole::with(['lampus', 'iots', 'cctvs'])->findOrFail($id);
+        $pole = ElectricPole::with(['lampus', 'iots', 'cctvs', 'kelompok'])->findOrFail($id);
         return view('admin.poles.show', compact('pole'));
     }
 
