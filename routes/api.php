@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\LampuController;
 use App\Http\Controllers\Api\IotController;
 use App\Http\Controllers\Api\CctvController;
 use App\Http\Controllers\Api\KelompokController;
+use App\Http\Controllers\Api\ExportController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -37,4 +38,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Kelompok
     Route::get('/kelompok', [KelompokController::class, 'index']);
+
+    // Export CSV
+    Route::get('/export/electric-poles', [ExportController::class, 'exportElectricPoles']);
+    Route::get('/export/child-items', [ExportController::class, 'exportChildItems']);
 });
