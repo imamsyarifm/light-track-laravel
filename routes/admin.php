@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\CmsUserController;
 use App\Http\Controllers\Admin\MobileUserController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Api\ExportController;
 
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
@@ -24,4 +25,14 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::resource('users', UserController::class);
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Export CSV
+    Route::get('/export/electric-poles', [ExportController::class, 'exportElectricPoles']);
+    Route::get('/export/child-items', [ExportController::class, 'exportChildItems']);
+});
+
+Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+    // Export CSV
+    Route::get('/export/electric-poles', [ExportController::class, 'exportElectricPoles'])->name('export.poles');
+    Route::get('/export/child-items', [ExportController::class, 'exportChildItems'])->name('export.items');
 });

@@ -7,10 +7,15 @@
     
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 text-gray-800">📸 Daftar CCTV</h1>
-        
-        <a href="{{ route('admin.cctvs.create') }}" class="btn btn-sm btn-primary shadow-sm">
-            <i class="mdi mdi-plus-thick mdi-24px"></i> Tambah Cctv Baru
-        </a>
+
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.export.items', ['type' => 'cctv']) }}" class="btn btn-sm btn-info shadow-sm">
+                <i class="mdi mdi-file-download mdi-24px"></i> Export Data
+            </a>
+            <a href="{{ route('admin.cctvs.create') }}" class="btn btn-sm btn-primary shadow-sm">
+                <i class="mdi mdi-plus-thick mdi-24px"></i> Tambah Cctv Baru
+            </a>
+        </div>
     </div>
     
     <hr>
